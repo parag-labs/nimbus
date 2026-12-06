@@ -1,0 +1,14 @@
+[project]
+name = "nimbus"
+version = "0.1.0"
+description = "A control-plane reconciler: desired vs actual state, and the plan to converge"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+addopts = "-q"
