@@ -1,0 +1,164 @@
+{
+  "_comment": "Nimbus cross-language conformance vectors. See conformance/README.md.",
+  "cases": [
+    {
+      "name": "create_and_delete",
+      "desired": [
+        {
+          "name": "web",
+          "version": 1,
+          "fields": {}
+        },
+        {
+          "name": "db",
+          "version": 1,
+          "fields": {}
+        }
+      ],
+      "actual": [
+        {
+          "name": "db",
+          "version": 1,
+          "fields": {}
+        },
+        {
+          "name": "cache",
+          "version": 1,
+          "fields": {}
+        }
+      ],
+      "plan": [
+        {
+          "kind": "delete",
+          "name": "cache"
+        },
+        {
+          "kind": "create",
+          "name": "web"
+        }
+      ]
+    },
+    {
+      "name": "update_on_version",
+      "desired": [
+        {
+          "name": "web",
+          "version": 2,
+          "fields": {
+            "replicas": 3
+          }
+        }
+      ],
+      "actual": [
+        {
+          "name": "web",
+          "version": 1,
+          "fields": {
+            "replicas": 3
+          }
+        }
+      ],
+      "plan": [
+        {
+          "kind": "update",
+          "name": "web"
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "desired": [
+        {
+          "name": "api",
+          "version": 1,
+          "fields": {
+            "replicas": 4
+          }
+        },
+        {
+          "name": "worker",
+          "version": 1,
+          "fields": {
+            "replicas": 2
+          }
+        },
+        {
+          "name": "new",
+          "version": 1,
+          "fields": {}
+        }
+      ],
+      "actual": [
+        {
+          "name": "api",
+          "version": 1,
+          "fields": {
+            "replicas": 2
+          }
+        },
+        {
+          "name": "worker",
+          "version": 1,
+          "fields": {
+            "replicas": 2
+          }
+        },
+        {
+          "name": "old",
+          "version": 1,
+          "fields": {}
+        }
+      ],
+      "plan": [
+        {
+          "kind": "delete",
+          "name": "old"
+        },
+        {
+          "kind": "create",
+          "name": "new"
+        },
+        {
+          "kind": "update",
+          "name": "api"
+        }
+      ]
+    },
+    {
+      "name": "converged",
+      "desired": [
+        {
+          "name": "a",
+          "version": 1,
+          "fields": {
+            "replicas": 1
+          }
+        },
+        {
+          "name": "b",
+          "version": 1,
+          "fields": {
+            "replicas": 2
+          }
+        }
+      ],
+      "actual": [
+        {
+          "name": "b",
+          "version": 1,
+          "fields": {
+            "replicas": 2
+          }
+        },
+        {
+          "name": "a",
+          "version": 1,
+          "fields": {
+            "replicas": 1
+          }
+        }
+      ],
+      "plan": []
+    }
+  ]
+}
