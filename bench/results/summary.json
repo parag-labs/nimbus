@@ -1,0 +1,8 @@
+{
+  "reconcile": {
+    "resources": 10000,
+    "plan_size": 4786,
+    "reconciles_per_sec": 68,
+    "ms_per_reconcile": 14.686
+  }
+}
